@@ -561,6 +561,18 @@
 </style>
 </head>
 <body>
+    <script>
+    // 等比缩放：以开发时的 993px 宽为设计画布，整页按视口宽度等比放大填满屏幕
+    // 效果等同于把每个组件的 px 值乘以同一系数，但能自适应任意屏幕且不破坏相对比例
+    (function () {
+        var DESIGN_WIDTH = 993;
+        function fitViewport() {
+            document.body.style.zoom = window.innerWidth / DESIGN_WIDTH;
+        }
+        fitViewport();
+        window.addEventListener('resize', fitViewport);
+    })();
+    </script>
     <!-- 顶部导航栏：SPA 外壳，常驻不随视图切换 -->
 <!-- 顶部菜单栏 -->
     <div class = "Top-menu">
