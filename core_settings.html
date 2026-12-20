@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核心设定</title>
+    <style>
+        * {
+            margin : 0;
+            padding : 0;
+            list-style: none;
+            box-sizing: border-box;
+        }
+        a,a:link,a:visited,a:hover,a:active,a:focus{
+            text-decoration: none;
+            color: inherit;
+            outline: none;
+        }
+
+        /* html/body 撑满，作为定位参照 */
+        html, body {
+            position: relative;
+            height: 100%;
+        }
+
+        /* 页面主盒子 */
+        .settingContent {
+            position: relative;
+            width: 100%;
+            min-height: 100%;
+            background-color: #a30a0a;
+            font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            color: #000;
+        }
+
+        /* 标题区：用正常文档流，避免 relative 偏移叠加造成重叠 */
+        .Subtitle{
+            position: relative;
+            top: 50px;
+            text-align: center;
+            font-size: 30px;
+            margin: 30px auto 0;
+            color: rgb(255, 255, 255);
+        }
+        .underline{
+            position: relative;
+            top: 80px;
+            width: 50px;
+            height: 2px;
+            background-color: #ae2d2d;
+            margin: 0 auto;
+        }
+        .Character-Introduction-small-word{
+            position: relative;
+            top: 70px;
+            text-align: center;
+            font-size: 20px;
+            margin: 0 auto 90px;
+            color: rgb(255, 255, 255);
+        }
+
+        /* 轮播容器：Swiper 11 的类名是 .swiper，容器需要显式高度 */
+        .swiper {
+            width: 100%;
+            height: 500px;
+            --swiper-navigation-color: #fff;
+            --swiper-pagination-color: #fff;
+        }
+
+        /* 每个 slide 里的内层：铺满 slide 并显示背景图 */
+        .slide-inner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 28px;
+            font-weight: 600;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+        }
+    </style>
+    <link rel="stylesheet" href="./Swiper插件/swiper-bundle.min.css">
+</head>
+<body>
+    <div class="settingContent">
+        <div class="Subtitle">核心设定</div>
+        <div class="underline"></div>
+        <p class="Character-Introduction-small-word">Core Settings</p>
+
+        <!-- Swiper 11：容器类名必须是 swiper -->
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="slide-inner" style="background-image:url(./image/核心设定图/心素背景图.jpg)">心素</div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-inner" style="background-image:url(./image/核心设定图/心蟠背景图.webp)">心蟠</div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-inner" style="background-image:url(./image/核心设定图/心浊背景图.jpeg)">心浊</div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-inner" style="background-image:url(./image/核心设定图/坐忘道背景图.webp)">坐忘道</div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-inner" style="background-image:url(./image/核心设定图/司命背景图.webp)">司命</div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-inner" style="background-image:url(./image/核心设定图/巴虺背景图.png)">巴虺</div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="slide-inner" style="background-image:url(./image/核心设定图/阴阳斗姥背景图.webp)">阴阳斗姥</div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </div>
+    <script src="./Swiper插件/swiper-bundle.min.js"></script>
+    <script>
+        var swiperOptions = {
+            loop: true,
+            speed: 1000,
+            grabCursor: true,
+            effect: "slide",
+            mousewheel: true,
+            keyboard: { enabled: true },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev"
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            }
+        };
+
+        var swiper = new Swiper(".swiper", swiperOptions);
+    </script>
+</body>
+</html>

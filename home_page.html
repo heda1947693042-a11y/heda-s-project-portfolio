@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>道诡异仙</title>
+    <link rel="stylesheet" href="./css样式/simple_button.css">
+    <link rel="stylesheet" href="./css样式/flur_button.css">
+    <style>
+        html{
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin : 0;
+            padding : 0;
+            list-style: none;
+            box-sizing: border-box;
+        }
+        a,a:link,a:visited,a:hover,a:active,a:focus{
+            text-decoration: none;
+            color: inherit;
+            outline: none;
+        }
+
+        body{
+            position: relative;
+            background-attachment: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: url("./image/background-image/background-image_bailian.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            /* opacity: 0.9; */
+        }
+        /* 顶部菜单栏盒子  */
+        .Top-menu{
+            position:fixed;
+            z-index:100;
+            height: 80px;
+            width: 100%;
+            
+            background-color: rgba(61, 19, 19, 0.1);   /* alpha 越小越透明 */
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+            /* background-color: rgba(61, 19, 19, 0.5);  */
+            /* background-color: #3d1313; */
+            color: white;
+            display: flex;
+            /* display: flex;   */
+            align-items: center;
+            justify-content: space-around;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            /* opacity: 0.7; */
+        }
+
+        .Top-menu .logo a{
+            display:block;
+            height:40px;
+            width:120px;
+            background-image: url("image/logo/logo_daogui1.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            font-size:0;
+        }
+
+        /* 顶部右侧菜单栏 */
+        .Top-menu ul{
+            display: flex;
+        }
+
+        .Top-menu li{
+            margin: 0 15px;
+        }
+        /* 前三个菜单 */
+        .Top-menu li:nth-child(-n+3){
+            transform: translateY(8px);
+        }
+        /* 前三个菜单处于鼠标悬停 */
+        .Top-menu li:nth-child(-n+3):hover{
+            color: #c22121;
+            border-bottom: #d72525 solid 2px;
+        }
+
+        .Top-menu li:nth-child(-n+3) a.behere{
+            color: #c22121;
+            border-bottom: #d72525 solid 2px;
+        }
+
+        /* 最后两个菜单 */
+        .Top-menu li:nth-child(n+4){
+            color:#fff;
+            opacity: 1;
+        }
+        .Top-menu li:nth-child(6){
+            color:#d72525;
+            opacity: 1;
+        }
+
+        /* 主页封面板块 */
+        .homepage_cover {
+            width: 100%;
+            height: 530px;
+            position: relative;
+            overflow:hidden;
+            align-items: center;
+            /* background-image: url("./image/background-image/home_page_bgi.jpg");
+            background-repeat: no-repeat;
+            background-size: cover; */
+        }
+        /* 借助大模型加的，伪元素动画实现背景图缓慢放大 */
+        .homepage_cover::before{
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("./image/background-image/home_page_bgi.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            animation: coverZoom 30s ease-out forwards;
+        }
+        @keyframes coverZoom{
+            from { transform: scale(1); }
+            to   { transform: scale(1.3); }
+        }
+
+        /* 封面“道诡异仙”标题 */
+        .homepage_cover .cover_title{
+            width: 550px;
+            /* 高度根据图片宽度自行变化 宽/高 */
+            aspect-ratio: 2352 / 1008;
+            text-align: center;
+            position: absolute;
+            top: 200px;
+            left: 50%;
+            transform: translate(-55%, -25%);
+            font-size: 80px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background-image: url("./image/background-image/title_daoguiyixian.png");
+            background-repeat: no-repeat;
+            background-size: contain;
+            /* 入场动画的终态 */
+            opacity: 1;
+            translate: 0 0;
+            transition: opacity 2s ease, translate 2s cubic-bezier(.22,.61,.36,1);
+        }
+
+        /* 当初始类和状态类同时存在时，隐藏并处于上方30px处 */
+        .cover_title.title_initial{
+            opacity: 0;
+            translate: 0 -30px;
+        }
+        /* 封面标题下方小字盒子 */
+        .homepage_cover .cover_content{
+            /* background-color: pink; */
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 15px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            /* 入场动画的终态 */
+            opacity: 1;
+            translate: 0 0;
+            transition: opacity 2s ease, translate 2s cubic-bezier(.22,.61,.36,1);
+        }
+        /* 当初始类和状态类同时存在时，隐藏并处于下方30px处 */
+        .cover_content.content_initial{
+            opacity: 0;
+            translate: 0 30px;
+        }
+
+        /* 主页人物展示板块盒子（原） */
+        /* 主页每个模块大盒子（现） */
+        .homepageBox{
+            width: 100%;
+            height: 800px;
+            margin-top: 50px;
+            /* background-color: rgba(109, 8, 77, 0.8); */
+        }
+
+        /* 主页小标题 */
+        .homepageBox .Subtitle{
+            position: relative;
+            top: 50px;
+            text-align: center;
+            font-size: 30px;
+            margin:30px auto;
+            color: rgb(255, 255, 255);
+        }
+        /* 美观-下划线 */
+        .underline{
+            position: relative;
+            top: 30px;
+            width: 50px;
+            height: 2px;
+            background-color: #ae2d2d;
+            margin: 0 auto;
+        }
+
+        /* 人物介绍标题下方小字 */
+        .homepageBox .Character-Introduction-small-word{
+            position: relative;
+            top: 40px;
+            text-align: center;
+            font-size: 20px;
+            margin: 0 auto;
+            color: rgb(255, 255, 255);
+        }
+
+        /* 卡面盒子 */
+        .homepageBox .card{
+            margin: 30px;
+            position: relative;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            height: 550px;
+            padding: 40px;
+            top:80px;
+            
+        }
+        /* 人物卡片内容盒子 */
+        .card .card-content{
+            margin: 30px;
+            width: 230px;
+            height: 600px;
+            background-color: rgba(255, 255, 255, 1);
+            border-radius: 20px;
+            text-align: left;
+            text-indent: 10px;
+            /* padding: 5px; */
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+  
+        .card .card-content:hover{
+            transform: translateY(-12px) scale(1.03);
+            box-shadow:
+                /* 投影效果 */
+                0 24px 45px rgba(0, 0, 0, .5),
+                /* 光晕效果 */
+                0 0 30px rgba(194, 33, 33, .55); 
+            cursor: pointer;
+        }
+
+        /* 人物卡片图片盒子 */
+        .card-content .cardimage{
+            width: 100%;
+            height: 300px;
+            margin-bottom: 10px;
+            border-radius: 20px 20px 0 0;
+            background-color: #218043;
+            overflow: hidden;
+        }
+        /* 给图片本身设置样式 */
+        .cardimage img{
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* 人物卡片文字盒子 */
+        .card-content .cardtext{
+            width: 100%;
+            height: 40%;
+            padding: 5px;
+            overflow: hidden;
+        }
+
+        .card-content .cardtext h3{
+            color:#b79662;
+        }
+        /* 人物卡片文字样式 */
+        .card-content .cardtext h6{
+            font-size: 12px;
+            color: #b13535;
+            margin:5px;
+            font-style: italic;
+            font-weight: 400;
+
+        }
+        .card-content .cardtext p{
+            font-size: 12px;
+            color: #000000;
+            margin:5px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .view_character{
+            display: block;
+            width: 100%;
+            height:30px;
+            margin:2px;
+            text-align: left;
+            line-height: 30px;
+            color: #b13535
+        }
+
+        /* 教派划分卡片盒子 */
+        .sect-card-content{
+            margin: 30px;
+            width: 300px;
+            height: 600px;
+            /* background-color: rgba(255, 255, 255, 0.8); */
+            border-radius: 20px;
+            text-align: left;
+            text-indent: 10px;
+            /* 下面几行是为了实现毛玻璃效果 */
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px); /* Safari 需要 */
+            background: linear-gradient(rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+            border: 1px solid rgba(255,255,255,0.22);
+            box-shadow: 0 25px 25px rgba(0,0,0,0.25);
+        }
+
+        /* 教派划分卡片盒子-上方图片 */
+        .sect-card-content .cardimage{
+            width: 100%;
+            height: 200px;
+            margin-bottom: 10px;
+            border-radius: 20px 20px 0 0;
+            background-color: #218043;
+            overflow: hidden;
+        }
+
+        /* 教派划分卡片盒子-下方文字盒子 */
+        .sect-card-content .cardtext{
+            width: 100%;
+            height: 370px;
+            padding: 5px;
+            overflow:hidden;
+        }
+
+        /* 教派划分卡片盒子-下方文字-h3 */
+        .sect-card-content .cardtext h3{
+            font-size: 20px;
+            color: #c22121;
+            margin: 10px 0;
+        }
+        /* 教派划分卡片盒子-下方文字-h6 */
+        .sect-card-content .cardtext h6{
+            font-size: 12px;
+            color: #eab947;
+            margin: 5px 0;
+        }
+        /* 教派划分卡片盒子-下方文字-p */
+        .sect-card-content .cardtext p{
+            height:190px;
+            overflow-y: hidden;
+            display: block;
+            font-size: 12px;
+            color: #fff;
+            margin: 15px 5px;
+        }
+
+
+        /* 法器道具卡片盒子 */
+        .items-card-content{
+            margin: 30px;
+            width: 300px;
+            height: 400px;
+            background-color: rgb(240, 235, 215);
+            border-radius: 20px;
+            text-align: left;
+            text-indent: 10px;
+            padding: 5px;
+            /* 下面几行是为了实现毛玻璃效果
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            background: linear-gradient(rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+            border: 1px solid rgba(255,255,255,0.22);
+            box-shadow: 0 25px 25px rgba(0,0,0,0.25); */
+        }
+
+        /* 法器道具卡片盒子-上方图片 */
+        .items-card-content .cardimage{
+            width: 100%;
+            height: 120px;
+            text-align: center;
+            margin-bottom: 10px;
+            border-radius: 20px 20px 0 0;
+            background-color: #cbc9a0;
+            overflow: hidden;
+        }
+        .items-card-content .cardimage img{
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .3s ease;   /* 让进入和离开都有动画 */
+        }
+        .items-card-content .cardimage:hover img{
+            transform: scale(0.8) rotate(45deg);
+        }
+
+        /* 法器道具卡片盒子-下方文字盒子 */
+        .items-card-content .cardtext{
+            width: 100%;
+            height: 370px;
+            padding: 5px;
+            text-align: center;
+            overflow:hidden;
+        }
+
+        /* 法器道具卡片盒子-下方文字-h3 */
+        .items-card-content .cardtext h3{
+            font-size: 18px;
+            color: #1a0a0a;
+            margin: 10px 0;
+        }
+
+        /* 法器道具卡片盒子-下方文字-h6 */
+        /* .items-card-content .cardtext h6{
+            font-size: 12px;
+            color: #eab947;
+            margin: 5px 0;
+        } */
+
+        /* 法器道具卡片盒子-下方文字-p */
+        .items-card-content .cardtext p{
+            height:190px;
+            overflow-y: hidden;
+            display: block;
+            font-size: 12px;
+            color: #070101;
+            margin: 15px 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部菜单栏 -->
+    <div class = "Top-menu">
+        <!-- 顶部左侧logo -->
+        <div class="logo">
+            <a href="#">道诡异仙</a>
+        </div>
+
+        <!-- 顶部右侧菜单 -->
+        <ul class="menu">
+            <li><a href="#" data-nth="1">主要人物</a></li>
+            <li><a href="#" data-nth="2">教派势力</a></li>
+            <li><a href="#" data-nth="3">法器道具</a></li>
+            <li><a href="#" class="flur_button" data-nth="4">核心设定</a></li>
+            <li><a href="#" class="flur_button" data-nth="5">人物详情</a></li>
+            <li><a href="#" class="simple_button" data-nth="6">返回首页</a></li>
+        </ul>
+    </div>
+
+    <!-- 主页入口宣传部分 -->
+     <div class="homepage_cover">
+        <!-- 主页入口宣传部分 标题“道诡异仙” -->
+        <div class="cover_title title_initial"></div>
+        <!-- 主页入口宣传部分 下方小字部分 -->
+        <div class="cover_content content_initial">
+            <p class="big_print">"一轮明月圆又缺，几点寒心围残月。门前纱灯高高照，户内空囊度春秋"</p>
+            <br></br>
+            <h4 class="small_print"><em>——心素者,太始变而成形,形而有质,而未成体,是曰心素</em></h4>
+        </div>
+     </div>
+
+     <!-- 主页人物卡片部分 -->
+      <div class="homepageBox homepage_card">
+        <div class="Subtitle">主要角色</div>
+        <!-- 美化-下划线 -->
+        <div class="underline"></div>
+        <p class="Character-Introduction-small-word">Character Introduction</p>
+
+        <!-- 卡片由上半图片部分cardimage和下半文字部分cardtext组成-->
+        <div class="card">
+            <div class="card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/主要人物/李火旺印象图.jpeg" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>李火旺</h3>
+                        <h6>妈，我分不清，我真的分不清啊</h6>
+                        <p>在现代世界是一名高三学生，一名精神病人。而在大傩世界原先是坐忘道——红中，后来成为心素李火旺，之后也是清风观玄阳、监天司司天监、皇宫的左右金吾卫骑曹参军、袄景教大长老、迷惘司命季灾。在现代最后李火旺病情恢复，和杨娜考上大学并且结婚，最后在他的世界里开开心心的活到死。在大傩世界最后李火旺在吕秀才、狗娃等人的见证下成仙 。
+                            相貌衣着
+                            现代世界
+                            身处现代世界的李火旺由于常年在精神病院，一直身穿病号服，一头黑色短发。由于大傩世界的投射，面部狰狞伤疤从左上到右下，横跨了整张脸，并且少一只眼睛。
+                            大傩世界
+                            在清风观时身穿清风观的青绿色道袍，常年不打理的头发以长至过肩。由于旅行中不断地战斗，导致青绿色的道袍被血染红，无法洗净，之后为了方便更换成的暗红色的道袍。面部时常佩戴铜钱面具，用以遮挡心素的身份。身后背着两柄长剑。道袍内侧挂满刑具，皮肤下藏有《大千录》。
+                            性格特点
+                            原本是高中生的李火旺性格开朗乐观、有责任感、重情重义、嫉恶如仇，父母亲友都很喜欢他。来到残酷的大傩世界后，受到心素体质和弱肉强食的大傩世界的影响，变得敏感多疑，很难相信他人。受精神疾病影响，时常暴躁易怒。但对于同伴和家人则会流露出内心最柔软的部分。
+                        </p>
+                    </div>  
+                    <h6 class="view_character">查看完整人物传记</h6>  
+                </a>                                  
+            </div>
+            <div class="card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/主要人物/白灵淼印象图.png" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>白灵淼</h3>
+                        <h6>放心吧李师兄，我还是那个和你生死与共的白灵淼</h6>
+                        <p>她是出马弟子，白莲教圣女。于清风观（或溶洞）的药房中被兔唇少年骚扰，被李火旺救下并一起成为药引，来自大梁牛心村。
+                            白灵淼身患白化病，肤若凝脂，手如玉琢，瞳孔中央隐现血脉纹理，光线下微泛温柔粉晕。其服饰融合了十二品功德玉莲的圣洁与羽毛的轻盈飘逸，并时常佩戴蒙眼白布。
+                            人物关系
+                            白灵淼是主角李火旺在大傩世界的爱人，而杨娜是李火旺在现实世界的爱人。小说后期，白灵淼加入白莲教成为无生老母的心蟠，杨娜则被揭示为无生老母的投影，两者通过无生老母形成了三位一体的连接。
+                        </p>
+                    </div> 
+                    <h6 class="view_character">查看完整人物传记</h6>  
+                </a>                                  
+            </div>
+            <div class="card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/主要人物/丹阳子印象图.jpeg" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>丹阳子</h3>
+                        <h6>道爷我成仙啦！</h6>
+                        <p>本书前期重要反派，本名羊蛋子，小时候备受欺凌后寻找成仙之术。最后成为一名邪修，认为好东西都可以通过抢夺而得到，通过抢夺和杀人获得了多个门派的功法。
+                            本质是个不识字的、又蠢又坏的文盲，期间被坐忘道诈骗而获得一块天书，因不识字被花瓶姑娘瞎编蒙骗，结果走上了以活人炼丹的邪修之路。早年与罗教圣女私通诞子，为护血脉将其托付清风观
+                            角色形象
+                            从背面看他身穿青蓝色道袍，簪发戴冠，两鬓白发，看起来十分的仙风道骨。从背面看道貌岸然仙风道骨，可从正面看，那却是一位癞子头老头，地包天的嘴里零星的几颗黄牙就这么暴露在空气中。</p>
+                    </div>   
+                    <h6 class="view_character">查看完整人物传记</h6> 
+                </a>  
+            </div>                                
+        </div>
+      </div>
+
+    <!-- 主页核心教派划分部分 -->
+     <div class="homepageBox sect">
+        <div class="Subtitle">教派势力</div>
+        <!-- 美化-下划线 -->
+        <div class="underline"></div>
+        <p class="Character-Introduction-small-word">Major Sects and Factions</p>
+
+        <!-- 卡片由上半图片部分sect-cardimage和下半文字部分sect-cardtext组成-->
+        <div class="card">
+            <div class="sect-card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/教派划分/袄景教.png" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>袄景教</h3>
+                        <h6>把自虐当日常，用痛苦换力量，主角核心门派，前期实力担当</h6>
+                        <!-- <br></br> -->
+                        <p> 教义与信仰
+                            袄景教的信仰源于崇拜牯神的教派与信奉巴虺的教派的合并。虽被归为道诡世界名门正派，但袄景教实际行事与正统理念存在偏差，其宗教活动带有隐秘的血肉献祭特征。
+                            组织架构
+                            袄景教主要分布于大梁、四齐等国，设有五处据点。教内遵循“器官名+数字”的命名规则。登阶三次者可晋升长老并获得更高阶姓名，大长老需成为巴虺心蟠。
+                            功法与仪式
+                            袄景教的修行体系主要依托于《大千录》、《升天册》、《火袄真经》等典籍。其核心仪式为登阶，通过此仪式，教徒能显著提升自身的自愈能力，但同时痛觉也会变得异常敏感。
+                        </p>
+                    </div>   
+                </a>                                  
+            </div>
+            <div class="sect-card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/教派划分/安慈庵.png" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>安慈庵</h3>
+                        <h6>贪财贪吃懒惰，却是这个疯癫的世界唯一的温柔善良门派</h6>
+                        <!-- <br></br> -->
+                        <p> 环境与背景
+                            安慈庵坐落在高山之巅，内部呈现破败景象，尼姑们生活邋遢且体型肥胖。庵中弥漫诡异氛围，成员使用特有的“女书”进行交流，该文字仅限女性传承。庵内成员（如静心师太）对特定物品持有排斥态度，例如曾对红色竹简（大千录）表示“免得污了我们安慈庵的地界！”。
+                            功法体系
+                            安慈庵功法以“清净心”为核心，可链接生灵思想实现无声沟通。战斗秘术“六念法”汇聚垢佛音形成海啸攻势。此外，庵中成员如静心师太，还掌握使用牛角模样“胜卦”进行占卜问卦的术法。尼姑们通过《般若波罗蜜多心经》换取司命一击，并借《佛说观无量寿佛经》沟通司命。
+                            重要人物
+                            静心师太为庵内掌权者，行为怪异，双目位置为黑洞，且表现出对物质的追求，双目失明且身患严重痤疮。她知晓心素存在，并了解心素与迷惘情感的关系，因其子发疯而对心素群体抱有复杂态度。法器“亲皮书”由自身皮肤制成，曾作为信物交予李火旺</p>
+                    </div>   
+                </a>                                  
+            </div>                              
+        </div>
+      </div>
+
+    <!-- 主页法器道具部分 -->
+    <div class="homepageBox items">
+        <div class="Subtitle">法器道具</div>
+        <!-- 美化-下划线 -->
+        <div class="underline"></div>
+        <p class="Character-Introduction-small-word">Powerful items</p>
+
+        <!-- 卡片由上半图片部分items-cardimage和下半文字部分items-cardtext组成-->
+        <div class="card">
+            <div class="items-card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/法器道具/大千录.jpg" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>大千录</h3>
+                        <!-- <h6>前期神器，就是这用着有点疼啊...</h6> -->
+                        <!-- <br></br> -->
+                        <p> 袄景教的核心功法，供奉司命巴虺，外表为刻有黑色怪异文字的红色竹简。作为袄景教传承物，教徒通过完成竹简记载的献祭自身痛苦行为来施展神通，竹简曾被主角李火旺嵌入背部皮肤，后期其无需依赖实物即可使用。
+功法记载的献祭方式包括献祭牙齿、指甲、手指等部位以发动红光飞射、碎骨穿刺、血肉飞刃等攻击手段，以及通过献祭眼球、皮肤分别获得精神抗性与控火能力。最高阶神通“苍蜣登阶”需承受极致痛苦召唤巴虺投影，引发全场精神污染并强化自身。核心机制为通过肉体与精神痛苦换取对应强度的特殊能力
+                        </p>
+                    </div>   
+                </a>                                  
+            </div>
+            <div class="items-card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/法器道具/诸葛渊剑.png" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>诸葛脊骨剑</h3>
+                        <!-- <h6>贪财贪吃懒惰，却是这个疯癫的世界唯一的温柔善良门派</h6> -->
+                        <!-- <br></br> -->
+                        <p> 环境与背景
+                            安慈庵坐落在高山之巅，内部呈现破败景象，尼姑们生活邋遢且体型肥胖。庵中弥漫诡异氛围，成员使用特有的“女书”进行交流，该文字仅限女性传承。庵内成员（如静心师太）对特定物品持有排斥态度，例如曾对红色竹简（大千录）表示“免得污了我们安慈庵的地界！”。
+                            功法体系
+                            安慈庵功法以“清净心”为核心，可链接生灵思想实现无声沟通。战斗秘术“六念法”汇聚垢佛音形成海啸攻势。此外，庵中成员如静心师太，还掌握使用牛角模样“胜卦”进行占卜问卦的术法。尼姑们通过《般若波罗蜜多心经》换取司命一击，并借《佛说观无量寿佛经》沟通司命。
+                            重要人物
+                            静心师太为庵内掌权者，行为怪异，双目位置为黑洞，且表现出对物质的追求，双目失明且身患严重痤疮。她知晓心素存在，并了解心素与迷惘情感的关系，因其子发疯而对心素群体抱有复杂态度。法器“亲皮书”由自身皮肤制成，曾作为信物交予李火旺</p>
+                    </div>   
+                </a>                                  
+            </div>
+            <div class="items-card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/法器道具/道铃.png" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>道铃</h3>
+                        <!-- <h6>把自虐当日常，用痛苦换力量，主角核心门派，前期实力担当</h6> -->
+                        <!-- <br></br> -->
+                        <p> 教义与信仰
+                            袄景教的信仰源于崇拜牯神的教派与信奉巴虺的教派的合并。虽被归为道诡世界名门正派，但袄景教实际行事与正统理念存在偏差，其宗教活动带有隐秘的血肉献祭特征。
+                            组织架构
+                            袄景教主要分布于大梁、四齐等国，设有五处据点。教内遵循“器官名+数字”的命名规则。登阶三次者可晋升长老并获得更高阶姓名，大长老需成为巴虺心蟠。
+                            功法与仪式
+                            袄景教的修行体系主要依托于《大千录》、《升天册》、《火袄真经》等典籍。其核心仪式为登阶，通过此仪式，教徒能显著提升自身的自愈能力，但同时痛觉也会变得异常敏感。
+                        </p>
+                    </div>   
+                </a>                                  
+            </div>
+            <div class="items-card-content">
+                <a href="#">
+                    <div class="cardimage">
+                        <img src="./image/法器道具/铜钱面罩.jpg" alt="Character 1">
+                    </div>
+                    <div class="cardtext">
+                        <h3>铜钱面罩</h3>
+                        <!-- <h6>贪财贪吃懒惰，却是这个疯癫的世界唯一的温柔善良门派</h6> -->
+                        <!-- <br></br> -->
+                        <p> 环境与背景
+                            安慈庵坐落在高山之巅，内部呈现破败景象，尼姑们生活邋遢且体型肥胖。庵中弥漫诡异氛围，成员使用特有的“女书”进行交流，该文字仅限女性传承。庵内成员（如静心师太）对特定物品持有排斥态度，例如曾对红色竹简（大千录）表示“免得污了我们安慈庵的地界！”。
+                            功法体系
+                            安慈庵功法以“清净心”为核心，可链接生灵思想实现无声沟通。战斗秘术“六念法”汇聚垢佛音形成海啸攻势。此外，庵中成员如静心师太，还掌握使用牛角模样“胜卦”进行占卜问卦的术法。尼姑们通过《般若波罗蜜多心经》换取司命一击，并借《佛说观无量寿佛经》沟通司命。
+                            重要人物
+                            静心师太为庵内掌权者，行为怪异，双目位置为黑洞，且表现出对物质的追求，双目失明且身患严重痤疮。她知晓心素存在，并了解心素与迷惘情感的关系，因其子发疯而对心素群体抱有复杂态度。法器“亲皮书”由自身皮肤制成，曾作为信物交予李火旺</p>
+                    </div>   
+                </a>                                  
+            </div>                                  
+        </div>
+      </div>
+
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // rAF：在下一次绘制之前执行这个函数，一般使用双重嵌套保证渲染和执行函数同步
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    document.querySelector('.title_initial').classList.remove('title_initial');
+                    document.querySelector('.content_initial').classList.remove('content_initial');
+                });
+            });
+        });
+    </script>
+    <script src="./JS代码/home_page_menu.js"></script>
+</body>
+</html>

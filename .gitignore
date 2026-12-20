@@ -1,0 +1,17 @@
+# ===== 备份与开发过程文件（不参与部署） =====
+backup_20261220/
+.workbuddy/
+
+# ===== 非网页运行所需的素材与工具 =====
+fonts/
+NodeJS/
+
+# ===== image 下不用于页面的过程素材 =====
+image/assets/
+image/reference/
+image/reference2/
+
+# ===== 系统生成文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini

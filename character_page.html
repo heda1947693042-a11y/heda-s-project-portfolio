@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人物详情</title>
+    <link rel="stylesheet" href="./Swiper插件/swiper-bundle.min.css">
+    <style>
+
+        * {
+            margin : 0;
+            padding : 0;
+            list-style: none;
+            box-sizing: border-box;
+        }
+        a,a:link,a:visited,a:hover,a:active,a:focus{
+            text-decoration: none;
+            color: inherit;
+            outline: none;
+        }
+        .character_show{
+            margin: 60px auto;
+            width: 100%;
+            height: 100%;
+            background-color: #dc71b7;
+        }
+
+        .Subtitle{
+            position: relative;
+            top: 50px;
+            text-align: center;
+            font-size: 30px;
+            margin:30px auto;
+            color: rgb(255, 255, 255);
+        }
+        /* 美观-下划线 */
+        .underline{
+            position: relative;
+            top: 30px;
+            width: 50px;
+            height: 2px;
+            background-color: #ae2d2d;
+            margin: 0 auto;
+        }
+
+        /* 人物介绍标题下方小字 */
+        .Character-Introduction-small-word{
+            position: relative;
+            top: 40px;
+            text-align: center;
+            font-size: 20px;
+            margin: 0 auto;
+            color: rgb(255, 255, 255);
+        }
+
+        .TopshowBox{
+            margin: 60px auto;
+            width: 100%;
+            height: 600px;
+            /* background-color: #4ae555; */
+        }
+
+        html,body {
+        position: relative;
+        height: 100%;
+        }
+
+        body {
+        background: #eee;
+        font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        color: #000;
+        margin: 0;
+        padding: 0;
+        }
+
+        .swiper {
+        width: 100%;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+        background-position: center;
+        background-size: cover;
+        width: 300px;
+        height: 450px;
+        }
+
+        .swiper-slide img {
+        display: block;
+        width:300px;
+        height: 450px;
+        }
+
+        .character_Box{
+            display: flex;
+            margin:20px auto;
+            border-top: #ae2d2d solid 2px;
+            width: 600px;
+            height: 800px;
+            background-color: #fff;
+        }
+        .character_Box .leftBox{
+            text-align: center;
+            width: 200px;
+        }
+        .character_Box .leftBox img{
+            width: 190px;
+            height: 300px;
+        }
+        .character_Box .rightBox{
+            flex:1;
+        }
+
+    </style>
+    <link rel="stylesheet" href="./css样式/character_page_style.css">
+</head>
+<body>
+    <div class="character_show">
+        <div class="Subtitle">人物设定集</div>
+        <!-- 美化-下划线 -->
+        <div class="underline"></div>
+        <p class="Character-Introduction-small-word">Character Introduction</p>
+
+        <!-- 顶部展示框 -->
+        <div class="TopshowBox">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/李火旺.jpg" />
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/白灵淼.jpg" />
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/青丘司天监.jpg" />
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/彭龙腾.jpg" />
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/大梁司天监.jpg" />
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/后蜀司天监.jpg" />
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/静心师太.jpg" />
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/韩符.webp" />
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./image/人物设定图/兰花.webp" />
+                    </div>
+                </div>
+                <!-- <div class="swiper-pagination"></div> -->
+            </div>
+        </div>
+
+        <!-- 具体人物展示 -->
+         <!-- 李火旺 -->
+        <div class="character_Box">
+            <!-- 左边图片右边内容 -->
+            <div class="leftBox">
+                <img src="./image/主要人物/李火旺印象图.jpeg" alt="">
+            </div>
+            <div class="rightBox">
+                <h1>李火旺</h1>
+                <div class="summarize">"妈，我分不清，我真的分不清啊"</div>
+
+                <ul>
+                    <li class="active">人物背景</li>
+                    <li>性格特点</li>
+                    <li>人生经历</li>
+                    <li>人物关系</li>
+                </ul>
+
+                <div class="contentBox">
+                    <div class="content1 active" data-id="1">
+                        <h1>人物背景</h1>
+                        <p>李火旺的身份极其复杂，横跨了现代现实与诡异修仙世界（大傩世界）：</p>
+                        <br>
+                        <p><strong>现代世界：</strong></p>
+                        <p>一名高三学生，被确诊为精神病患者，常年在精神病院疗养。</p>
+                        <br>
+                        <p><strong>大傩世界：</strong></p>
+                        <p>拥有特殊“心素”体质，是各方势力觊觎的对象。他拥有多重身份，包括清风观弟子（道号玄阳）、坐忘道大三元之一的“红中”、袄景教大长老（化名耳玖）、大梁国监天司成员，以及迷惘司命“季灾”的心蟠。</p>
+                        <!-- <p>在现代世界是一名高三学生，一名精神病人。而在大傩世界原先是坐忘道——红中，后来成为心素李火旺，之后也是清风观玄阳、监天司司天监、皇宫的左右金吾卫骑曹参军、袄景教大长老、迷惘司命季灾。在现代最后李火旺病情恢复，和杨娜考上大学并且结婚，最后在他的世界里开开心心的活到死。在大傩世界最后李火旺在吕秀才、狗娃等人的见证下成仙</p> -->
+                    </div>
+                    <div class="content2" data-id="2">
+                        <h1>性格特点</h1>
+                        <p>李火旺的性格是在极致的痛苦与疯狂中扭曲成型的：</p>
+                        <br>
+                        <p><strong>底色善良与重情重义：</strong>他本性阳光开朗，对爱人、亲人和朋友极度重情重义，对普通百姓充满怜悯，始终希望能靠自己的力量改变混乱的世界。</p>
+                        <br><p><strong>癫狂暴戾与多疑敏感：</strong>受心素体质、精神疾病以及诡异世界残酷法则的影响，他的内心充满迷惘与纠结。性格变得暴躁易怒、多疑敏感，对敌人杀伐果断，甚至经常通过自残（自戕）的极端行为来获取力量。</p>
+                        <br><p><strong>坚韧的自我救赎：</strong>尽管手段逐渐狠辣，但他始终在挣扎中坚守底线，极力避免自己变成像师傅丹阳子那样的怪物，拼命在崩溃的边缘维持着“我是李火旺”的核心自我认知。</p>
+                        <!-- <p>原本是高中生的李火旺性格开朗乐观、有责任感、重情重义、嫉恶如仇，父母亲友都很喜欢他。来到残酷的大傩世界后，受到心素体质和弱肉强食的大傩世界的影响，变得敏感多疑，很难相信他人。受精神疾病影响，时常暴躁易怒。但对于同伴和家人则会流露出内心最柔软的部分。</p> -->
+                    </div>
+                    <div class="content3" data-id="3">
+                        <h1>人生经历</h1>
+                        <p>李火旺的一生都在两个世界的来回切换中艰难求生，探寻真相：</p>
+                        <br>
+                        <p><strong>初入诡异与反杀师傅：</strong>作为高中生的李火旺，意识开始在精神病院与诡异修仙世界间穿梭。在大傩世界，他是邪道丹阳子的弟子。在识破丹阳子以“成仙”为名的残暴骗局后，李火旺编造功法和丹方将其诱骗致死，随后带着师弟师妹们逃离清风观。</p>
+                        <br><p><strong>辗转多方与艰难求生：</strong>为了彻底消灭体内残存的丹阳子意识并寻找心素体质的真相，他先后辗转正德寺、安慈庵和袄景教。他献祭五脏施展“置闰五行”与敌人死斗，后为了获取情报加入了监天司，并在任务中结识了挚友诸葛渊。</p>
+                        <br><p><strong>身份迷失与天道博弈：</strong>随着实力增强，他卷入了坐忘道、法教等势力的纷争，甚至夺取了坐忘道“红中”的身份。他不仅要对抗外部的邪祟，还要不断抵抗自身被诡异世界同化的风险。最终，他觉醒了迷惘司命“季灾”的心蟠身份，在白玉京经历了惨烈的天道大战。</p>
+                        <br><p><strong>最终结局：</strong>在现代世界，李火旺的病情最终恢复，他与女友杨娜考上大学并结婚，过上了平静幸福的生活直到老去。而在大傩世界，他在吕秀才、狗娃等人的见证下“成仙”，但面对世界恢复正常后亲人未能复活的残酷现实，他陷入了彻底的崩溃，成为了牛心村里一个自残却无法死去的“守村人”，留下了一个极具悲剧色彩的开放式结局。</p>
+                    </div>
+                    <div class="content4" data-id="4">
+                        <h1>人物关系</h1>
+                        <div class="relation">
+                            <div class="list" data-listID="1">
+                                <div class="pic"> <img src="./image/主要人物/白灵淼印象图.png" alt=""></div>
+                                <h4>白灵淼</h4>
+                                <p>白灵淼是男主角李火旺在“大傩世界（诡异世界）”的妻子，也是他最重要的核心伙伴与情感羁绊。两人的关系经历了从同病相怜到结为伴侣，再到因惨剧产生隔阂，最终生死与共的复杂演变</p>
+                            </div>
+                            <div class="list" data-listID="2">
+                                <div class="pic"> <img src="./image/主要人物/季灾印象图.jpg" alt=""></div>
+                                <h4>季灾</h4>
+                                <p>心蟠，在《道诡异仙》中，李火旺与季灾的关系，是整部小说最核心、也最震撼的宿命闭环：季灾就是李火旺修真出来的未来形态，二者本质上是一体两面、互为因果的同一个存在</p>
+                            </div>
+                            <div class="list" data-listID="3">
+                                <div class="pic"> <img src="./image/主要人物/丹阳子印象图.jpeg" alt=""></div>
+                                <h4>丹阳子</h4>
+                                <p>师徒，李火旺与丹阳子的关系，是《道诡异仙》前期最核心的主线，也是整部小说最经典的“师徒反杀”与“心魔纠缠”的设定。两人的关系并非简单的正邪对立，而是经历了从“师徒”到“死敌”，再到“共生”，最终走向“彻底湮灭”的复杂关系</p>
+                            </div>
+                            <div class="list" data-listID="4">
+                                <div class="pic"> <img src="./image/主要人物/李岁印象图.jpg" alt=""></div>
+                                <h4>李岁</h4>
+                                <p>父女，李火旺之女，但李岁并不是传统意义上由父母结合生下的孩子。李岁的本体是李火旺在青丘地下洞穴中寻得的“黑太岁”。李火旺为了压制自己作为“心素”带来的严重幻觉副作用，将黑太岁吞入腹中。黑太岁长期寄生在李火旺体内，不断吞噬他的心素血肉，逐渐诞生了智慧。李火旺在教吕秀才识字时，肚子里的黑太岁也跟着学习，并学会了说话。李火旺为了能和它正常交流，决定正式教它认字说话，并给它取名为“李岁”。李岁第一次开口，便称呼李火旺为“爹”，从此李火旺便将其视作自己的女儿般疼爱。</p>
+                            </div>
+                            <div class="list" data-listID="5">
+                                <div class="pic"> <img src="./image/主要人物/诸葛渊印象图.png" alt=""></div>
+                                <h4>诸葛渊</h4>
+                                <p>好友，在《道诡异仙》那个癫狂、诡异且充满背叛的世界里，诸葛渊是极少数真正带给李火旺温暖与指引的“光”。他不仅是李火旺的结义兄弟，更是大齐残存的脊梁</p>
+                            </div>
+                            <div class="list" data-listID="6">
+                                <div class="pic"> <img src="./image/主要人物/杨娜印象图.webp" alt=""></div>
+                                <h4>杨娜</h4>
+                                <p>妻子，在《道诡异仙》中，杨娜是李火旺在“现代世界”的青梅竹马兼女友，也是他在这两个疯狂交错的世界里，最核心的精神支柱与“现实锚点”。两人的关系不仅是单纯的爱情，更交织着现实与诡异、凡人与神明投影的复杂宿命</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="picture">
+                    <img src="./image/主要人物/李火旺印象图1.webp" alt="">
+                    <img src="./image/主要人物/李火旺印象图2.jpg" alt="">
+                    <img src="./image/主要人物/李火旺印象图3.png" alt="">
+                </div>
+            </div>
+        </div>
+
+        <!-- 白灵淼 -->
+        <div class="character_Box">
+            <!-- 左边图片右边内容 -->
+            <div class="leftBox">
+                <img src="./image/主要人物/白灵淼印象图.png" alt="">
+            </div>
+            <div class="rightBox">
+                <h1>白灵淼</h1>
+                <div class="summarize">"放心吧李师兄，我还是那个和你一起生死与共的白灵淼"</div>
+
+                <ul>
+                    <li class="active">人物背景</li>
+                    <li>性格特点</li>
+                    <li>人生经历</li>
+                    <li>人物关系</li>
+                </ul>
+
+                <div class="contentBox">
+                    <div class="content1 active" data-id="1">
+                        <h1>人物背景</h1>
+                        <p>白灵淼的身份横跨了凡人与神明，是整部小说中设定最复杂的女性角色之一：</p>
+                        <br>
+                        <p><strong>凡尘出身：</strong></p>
+                        <p>她出生于大梁边境的牛心村，天生患有白化病，拥有白发与红瞳。她的族人皆为白莲教徒，但年幼的她对此并不知情，只以为村里人都是团结友善的乡邻。</p>
+                        <br>
+                        <p><strong>多重身份：</strong></p>
+                        <p>在成长过程中，她先后成为了出马弟子、白莲教圣女，并最终成为了慈悲与死亡司命“无生老母”的心蟠。</p>
+                        <br>
+                        <p><strong>一体两面：</strong></p>
+                        <p>她与现代世界的杨娜同源，杨娜是无生老母在现代世界的投影，而白灵淼则是大傩世界中的心蟠，两者共同构成了无生老母完整的慈悲与死亡之道。</p>
+                    </div>
+                    <div class="content2" data-id="2">
+                        <h1>性格特点</h1> 
+                        <p>白灵淼的性格并非一成不变，而是随着命运的摧残与成长，呈现出极具层次的复杂性</p>
+                        <br>
+                        <p><strong>温婉纯善：</strong>早期的白灵淼性格温柔善良，体贴入微。即使身处险恶的清风观，她也保留着柔软的心性，对李火旺全心全意地依赖与付出。</p>
+                        <br><p><strong>外柔内刚：</strong>在经历家族惨剧与信仰崩塌后，她并未彻底沉沦，而是展现出惊人的韧性。为了获得保护李火旺的力量，她主动拥抱煞气与信仰，逐步成长为独当一面的教派领袖。</p>
+                        <br><p><strong>双生人格“二神”：</strong>在“腊月十八”事件中，为救治重伤的李火旺，她主动请神出马，催生出独立的第二人格“二神”。二神性格刚烈果决、甚至带有些许娇横，与白灵淼本体的柔弱温婉形成互补，两者互为表里，共同构成了完整的白灵淼。</p>
+                    </div>
+                    <div class="content3" data-id="3">
+                        <h1>人生经历</h1>
+                        <p>白灵淼的一生充满了失去与重建，她的每一步成长都伴随着巨大的痛苦：</p>
+                        <br>              
+                        <p><strong>清风观相识与相恋：</strong>因天生异相，白灵淼被邪修丹阳子掳至清风观充当“药引”。在观中，她多次被李火旺相救，两人逐渐生出情愫。丹阳子死后，她跟随李火旺踏上回乡之路，两人在途中结为伴侣</p>
+                        <br><p><strong>家族惨剧与信仰崩塌：</strong>回到牛心村后，李火旺发现白家人皆为白莲教邪教徒并遭到暗算。李火旺意识回到现代世界时，无意中点火将白家人全部烧死。这场惨剧让白灵淼精神崩溃，她试图自尽却被仙家阻拦，后在白家祠堂发现暗室与人柱，才明白家人皆为邪教徒的真相，内心的美好回忆瞬间破碎。</p>
+                        <br><p><strong>入煞与成为圣女：</strong>为了活下去并获得力量，白灵淼主动吸纳煞气，导致性情大变。后在连知北的帮助下摆脱仙家控制，得到了无生老母的功法传授，正式成为白莲教圣女，统领信徒对抗法教与天陈国势力</p>
+                        <br><p><strong>终局之战与涅槃飞升：</strong>在对抗福生天司命的最终大战中，白灵淼主动带头感染煞气，召唤将、相、首参战。在白玉京需要帮手时，退无可退的李火旺亲自送她飞升白玉京以完成涅槃。最终，她与无生老母、杨娜合为一体，成为了完整的慈悲与死亡司命。</p>
+                    </div>
+                    <div class="content4" data-id="4">
+                        <h1>人物关系</h1>
+                        <div class="relation">
+                            <div class="list" data-listID="1">
+                                <div class="pic"> <img src="./image/主要人物/李火旺印象图.jpeg" alt=""></div>
+                                <h4>李火旺</h4>
+                                <p>丈夫，承载大傩世界里的宿命与抗争，陪着李火旺在修行、阴谋与灾厄中不断前行，是他在这个残酷修仙世界里最信任的生死伴侣</p>
+                            </div>
+                            <div class="list" data-listID="2">
+                                <div class="pic"> <img src="./image/主要人物/无生老母印象图.jpg" alt=""></div>
+                                <h4>无生老母</h4>
+                                <p>心蟠，执掌慈悲与死亡天道的至高司命。她处于半死不活的沉寂状态，依靠白灵淼与杨娜这两个“影子”在两个世界中维系自身的存在与权柄</p>
+                            </div>
+                            <div class="list" data-listID="3">
+                                <div class="pic"> <img src="./image/主要人物/杨娜印象图.webp" alt=""></div>
+                                <h4>杨娜</h4>
+                                <p>投影，她们同源而不同质，共享无生老母的权柄，却各自保有独立的灵魂与感情。李火旺对两人的爱都是绝对真实的，这也让他始终在两个世界的撕裂中痛苦挣扎</p>
+                            </div>
+                            <div class="list" data-listID="4">
+                                <div class="pic"> <img src="./image/主要人物/李岁印象图.jpg" alt=""></div>
+                                <h4>李岁</h4>
+                                <p>母女，但李岁并不是传统意义上由父母结合生下的孩子。李岁的本体是李火旺在青丘地下洞穴中寻得的“黑太岁”。李火旺为了压制自己作为“心素”带来的严重幻觉副作用，将黑太岁吞入腹中。黑太岁长期寄生在李火旺体内，不断吞噬他的心素血肉，逐渐诞生了智慧。李火旺在教吕秀才识字时，肚子里的黑太岁也跟着学习，并学会了说话。李火旺为了能和它正常交流，决定正式教它认字说话，并给它取名为“李岁”。李岁第一次开口，便称呼李火旺为“爹”，从此李火旺便将其视作自己的女儿般疼爱。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="picture">
+                    <img src="./image/主要人物/白灵淼印象图1.jpg" alt="">
+                    <img src="./image/主要人物/白灵淼印象图2.jpeg" alt="">
+                    <img src="./image/主要人物/白灵淼印象图3.webp" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="character_Box">
+            <!-- 左边图片右边内容 -->
+            <div class="leftBox">
+                <img src="./image/主要人物/诸葛渊印象图.png" alt="">
+            </div>
+            <div class="rightBox">
+                <h1>诸葛渊</h1>
+                <div class="summarize">"李兄，大齐 得救了吗"</div>
+
+                <ul>
+                    <li class="active">人物背景</li>
+                    <li>性格特点</li>
+                    <li>人生经历</li>
+                    <li>人物关系</li>
+                </ul>
+
+                <div class="contentBox">
+                    <div class="content1 active" data-id="1">
+                        <h1>人物背景</h1>
+                        <p>诸葛渊的身份横跨了现实与虚幻，是大齐与大梁两重时间线的连接点：</p>
+                        <br>
+                        <p><strong>凡尘出身：</strong></p>
+                        <p>他出生在大齐一个人与邪祟杂居的小山村，私塾夫子是一头生着触角的雄狮。在邪祟环伺的环境中，他将“君子六艺”的规矩刻入骨髓。</p>
+                        <br>
+                        <p><strong>三清心蟠：</strong></p>
+                        <p>他的真实身份是司命“三清”（三身旧之上）的心蟠。这赋予了他沟通平行世界的能力，站在他周围几百米内便是已覆灭的“大齐”国土，外侧则是“大梁”的天下，他本人就是连接两朝历史的奇点。</p>
+                        <p><strong>说书人：</strong></p>
+                        <p>成年后，他以说书人的身份行走江湖，白衣折扇，外形清隽出尘。他手持《六曜通书》，以说书为名，暗中唤醒世人对大齐的记忆，并结交了一批真心护国的同道。</p>
+                        
+                    </div>
+                    <div class="content2" data-id="2">
+                        <h1>性格特点</h1>
+                        <p>诸葛渊的性格，是整部小说中最具理想主义色彩的悲壮存在</p>
+                        <br>
+                        <p><strong>坦荡与嫉恶如仇：</strong>他为人胸襟宽阔，一生忧国忧民，嫉恶如仇。面对坐忘道的欺诈与邪祟的肆虐，他始终坚守君子之道，看似闲散，实则胸有丘壑。</p>
+                        <br><p><strong>正义且善良：</strong>他是极少数看穿李火旺“心素”身份却不生贪婪之心的人。为了帮李火旺躲避监天司的占卜追查，他亲手为其取下化名“季灾”（李字添一笔为季，火字加三笔为灾），并递上能隐藏身份的法器。</p>
+                        <br><p><strong>极致的牺牲精神：</strong>他一生都在为了拯救大齐而奔走，哪怕明知不可为而为之。在结义时，他郑重立誓“若有违誓，万箭穿心”，最终也真的以命践行了对兄弟的承诺</p>
+                    </div>
+                    <div class="content3" data-id="3">
+                        <h1>人生经历</h1>
+                        <p>诸葛渊的一生，是一部理想主义者在乱世中挣扎与毁灭的史诗：</p>
+                        <br>
+                        <p><strong>求学与觉醒：</strong>诸葛渊自幼受雄狮夫子教导，离家求学后，因不满明轮堂的规则而离开。后成为三清心蟠，以说书人为掩护，暗中对抗坐忘道与法教。</p>
+                        <br><p><strong>结识李火旺：</strong>在佛骨庙，诸葛渊与李火旺相识。彼时李火旺被坐忘道耍得团团转，诸葛渊白衣登场，挥扇破局。两人一个是穿梭两界的“精神病”，一个是活在旧梦里的“痴人”，惺惺相惜之下桃园结义，歃血为盟。</p>
+                        <br><p><strong>清君侧与殉道：</strong>在坐忘道引斗姥化身下凡的“清君侧”事件中，诸葛渊为救李火旺，毅然迎战斗姥化身。他白衣染血，血肉之躯硬抗司命之威，当场尸骨碎裂，应验了“万箭穿心”的誓言。</p>
+                        <br><p><strong>化身幻觉与脊骨剑：</strong>诸葛渊死后，身体被监天司炼制成“脊骨剑”交由李火旺使用。而他的意识则因李火旺的心素体质，化作了李火旺挥之不去的幻觉。这道幻觉自始至终复刻着他生前的模样，陪着李火旺走过了最黑暗的岁月，帮其勘破骗局、稳住心神。</p>
+                        <br><p><strong>执念消除与消散：</strong>在李火旺成功修真出“季灾”拯救大齐后，诸葛渊的执念得以消除，幻觉彻底消散。但在后续对抗福生天的终局大战中，他仍会在李火旺最绝望的时刻以幻觉身份出现，给予最后的帮助。</p>
+                    </div>
+                    <div class="content4" data-id="4">
+                        <h1>人物关系</h1>
+                        <div class="relation">
+                            <div class="list" data-listID="1">
+                                <div class="pic"> <img src="./image/主要人物/李火旺印象图.jpeg" alt=""></div>
+                                <h4>李火旺</h4>
+                                <p>两人在佛骨庙相识，惺惺相惜之下结为兄弟。诸葛渊看穿了李火旺“心素”的身份，但选择不点破，反而为其取下化名“季灾”，并递上能隐藏身份的法器，帮其躲避监天司的追查</p>
+                            </div>
+                            <div class="list" data-listID="2">
+                                <div class="pic"> <img src="./image/主要人物/季灾印象图.jpg" alt=""></div>
+                                <h4>三清</h4>
+                                <p>心蟠，心蟠是司命的过去，司命是心蟠的未来。如果说司命是巨树，心蟠就是种子。心蟠能够使用对应司命的天道能力，并作为锚点，帮助白玉京中的司命影响凡间。诸葛渊在凡间死亡后，他的三魂七魄、十情八苦顺着与司命绑定的因果线，完完整整地回归到了三清本体里。此后，三清以“清旺来”的身份在现代世界继续活动</p>
+                            </div>
+                            <div class="list" data-listID="3">
+                                <div class="pic"> <img src="./image/人物设定图/虚年.webp" alt=""></div>
+                                <h4>虚年</h4>
+                                <p>红颜知己，虚年是诸葛渊在凡间结识的红颜知己。诸葛渊一生忧国忧民，以说书人的身份行走江湖，暗中唤醒世人对大齐的记忆，并结交了一批真心护国的同道，虚年便是其中之一。两人志同道合，都为了拯救大齐、对抗坐忘道与法教的肆虐而奔走。在诸葛渊的布局中，虚年是他重要的红颜知己，两人共同在乱世中坚守着君子之道与护国之志</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="picture">
+                    <img src="./image/主要人物/诸葛渊印象图1.webp" alt="">
+                    <img src="./image/主要人物/诸葛渊印象图2.webp" alt="">
+                    <img src="./image/主要人物/诸葛渊印象图3.webp" alt="">
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="./Swiper插件/swiper-bundle.min.js"></script>
+    <script>
+    var swiper = new Swiper(".mySwiper", {
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: "auto",
+      coverflowEffect: {
+        rotate: 50,
+        stretch: 0,
+        depth: 100,
+        modifier: 1,
+        slideShadows: true,
+      },
+      loop: true,
+      autoplay: {
+        delay: 800,//1秒切换一次
+      },
+    //   pagination: {
+    //     el: ".swiper-pagination",
+    //   },
+    });
+
+    const boxes = document.querySelectorAll('.character_Box');
+    // 选项li添加点击事件
+    // tabs.forEach((li, index) => {
+    //     li.addEventListener('click', () => {
+    //         tabs.forEach(t => t.classList.remove('active'));
+    //         panels.forEach(p => p.classList.remove('active')); 
+    //         li.classList.add('active');
+    //         panels[index].classList.add('active');
+    //     });
+    // });
+
+    boxes.forEach(box => {
+    const tabs = box.querySelectorAll('.rightBox ul li');
+    const panels = box.querySelectorAll('.rightBox .contentBox > div');
+
+    tabs.forEach((li, index) => {
+        li.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            panels.forEach(p => p.classList.remove('active'));
+            li.classList.add('active');
+            panels[index].classList.add('active');
+        });
+    });
+    });
+
+  </script>
+</body>
+</html>
