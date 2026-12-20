@@ -1,0 +1,55 @@
+.simple_button{
+            display: inline-block;
+            position:relative;
+            color: #d72525;
+            width: 90px;
+            height: 40px;
+            text-align: center;
+            text-decoration: none;
+            line-height: 40px;
+            font-size:18px;
+            font-family: sans-serif;
+            background-color: #fff;
+            /* background-image:linear-gradient(90deg,#ae0505,#f441a5,#ffeb3d,#f441a5,#ef2c2c,#ae0505); */
+            /* background-size:400%; */
+            /* box-shadow: 5px 5px 4px 3px; */
+            border-radius: 40px;
+            border: #d72525 solid 2px;
+            /* border-color:#3c0404; */
+
+        }
+.simple_button:hover{
+    color:#fff;
+    background-image:linear-gradient(90deg,#ec9a9a,#d72525);
+    /* background-color: #d72525; */
+    border:none;
+    box-shadow:5px;
+    transform:translate(4%,3%);
+    opacity: 1;
+}
+        /* .simple_button:hover{
+            animation: animate 8s linear infinite;
+        } */
+        /* @keyframes animate{
+            from{
+                background-position:0%;
+            }
+            to{
+                background-position: 400%;
+            }
+        }
+        .flur_button::before{
+            position: absolute;
+            inset: -5px;
+            opacity:0;
+            content:"";
+            z-index:-1;
+            background-image:linear-gradient(90deg,#ae0505,#f441a5,#ffeb3d,#f441a5,#ef2c2c,#ae0505);
+            background-size:400%;
+            border-radius: 40px;
+        }
+        .flur_button:hover::before{
+            opacity:1;
+            filter:blur(20px);
+            animation: animate 8s linear infinite;
+        } */

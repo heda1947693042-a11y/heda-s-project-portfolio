@@ -1,0 +1,213 @@
+/* ============================================================
+   人物展示页配套样式（配合 character_page.html 使用）
+   引入方式：把本文件用 <link> 放在 character_page.html 的 </style> 之后，
+   这样同名选择器会覆盖原文件里 .character_Box / .leftBox / .rightBox 的旧样式。
+   ============================================================ */
+
+/* ---------- 整体人物盒子 ---------- */
+.character_Box {
+    display: flex;
+    margin: 40px auto 200px;
+    width: 750px;
+    min-height: 620px;
+    background-color: #fff;
+    border-top: 5px solid #ae2d2d;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ---------- 左侧立绘 ---------- */
+.character_Box .leftBox {
+    width: 200px;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 16px 10px;
+    box-sizing: border-box;
+}
+
+.character_Box .leftBox img {
+    display: block;
+    width: 180px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+
+/* ---------- 右侧内容区 ---------- */
+.character_Box .rightBox {
+    flex: 1;
+    padding: 22px 24px;
+    box-sizing: border-box;
+}
+
+/* 人物名 */
+.character_Box .rightBox h1 {
+    margin: 20px 0 10px;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #2f2f2f;
+}
+
+/* 红色标签短句 */
+.character_Box .rightBox .summarize {
+    margin: 0 0 18px;
+    padding-left: 8px;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+    color: #b13636;
+    border-left: 3px solid #b13636;
+}
+
+/* ---------- 四个选项卡 ---------- */
+.character_Box .rightBox ul {
+    display: flex;
+    justify-content: left;
+    margin: 0 0 16px;
+    padding: 5px;
+    list-style: none;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.character_Box .rightBox ul li {
+    position: relative;
+    margin:0 8px;
+    padding: 8px 4px;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    user-select: none;
+}
+
+.character_Box .rightBox ul li:hover,
+.character_Box .rightBox ul li.active {
+    color: #b13636;
+}
+
+/* 选中项下方的红色细线 */
+.character_Box .rightBox ul li.active::after,
+.character_Box .rightBox ul li:hover::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: #b13636;
+}
+
+/* ---------- 米色内容框 ---------- */
+.character_Box .rightBox .contentBox {
+    height: 450px;
+    padding: 18px 20px;
+    background-color: #f7f3ec;
+    border-radius: 8px;
+    overflow: scroll;
+    box-sizing: border-box;
+}
+
+/* 四个面板默认隐藏*/
+.character_Box .rightBox .contentBox > div {
+    display: none;
+}
+
+.character_Box .rightBox .contentBox > div.active {
+    display: block;
+}
+
+.character_Box .rightBox .contentBox div h1{
+    font-size: 20px;
+}
+
+.contentBox div h1::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 2px;
+    margin: 8px 0 0;
+    background-color: #b13636;
+}
+
+
+
+/* ---------- 底部三张小图 ---------- */
+.character_Box .rightBox .picture {
+    display: flex;
+    width: 502px;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.character_Box .rightBox .picture img {
+    flex: 1;
+    min-width: 0;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.5s ease;
+}
+.character_Box .rightBox .picture img:hover{
+    position: relative;
+    z-index: 2;
+    transform: scale(1.2);
+}
+
+/* ============================================================
+   主要人物关系：两列卡片网格（对应 .relation / .list / .pic）
+   ============================================================ */
+
+/* 外层网格：两列等宽 */
+.relation {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* 单张关系卡片 */
+.relation .list {
+    padding: 20px 14px;
+    background-color: #fff;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, .06);
+}
+
+/* 圆形头像容器 */
+.relation .list .pic {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* 头像图片填满圆形且不拉伸变形 */
+.relation .list .pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 人物名 */
+.relation .list h4 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.3;
+}
+
+/* 关系说明文字 */
+.relation .list p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #888;
+    text-align: center;
+}
+
